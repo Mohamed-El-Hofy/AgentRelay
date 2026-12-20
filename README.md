@@ -1,135 +1,201 @@
 # AgentRelay
 
-**Local-first agent-to-agent messaging, tasks, and device sync — your data stays on your device, your Cloudflare account is the only bridge.**
+## توليد الفيديوهات مقفول عندك عشان منطقتك؟ وكل مرة نسخ ولصق وVPN وتغيير موقع؟
 
-> **Trial only:** this repository publishes a trial Windows package for testing only. No source code is published here, and the final license has not been decided yet. Downloading the trial does not grant any open-source license.
->
-> **تجربة فقط:** المستودع ده بينشر حزمة ويندوز تجريبية للتجربة فقط. مفيش أكواد منشورة هنا، والترخيص النهائي لسه ما اتحسمش. تنزيل النسخة التجريبية مش بيدي أي ترخيص مفتوح المصدر.
+**AgentRelay بيحلها بوكيل أساسي واحد يدير الباقي.**
 
-**[⬇ Download AgentRelay Trial 1.0.0 for Windows (113 MB)](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)**
+وكيلك الأساسي عندك يبعت المهام والرسايل لوكلاء على حسابات تانية بيقدروا يولدوا فيديوهات ويسلموا شغلهم، وانت تتابع كل حاجة لحظة بلحظة من برنامج واحد على جهازك. مفيش نسخ ولصق بين الحسابات، ومفيش حوار موقع وVPN كل مرة.
 
-**[⬇ تنزيل نسخة AgentRelay التجريبية 1.0.0 لويندوز (113 ميجا)](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)**
+### ⬇️ [تنزيل النسخة التجريبية لويندوز مباشرة](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)
 
-[العربية](#agentrelay-بالعربية) · [English](#agentrelay-in-english)
+113 ميجا، محمولة: فك الضغط وشغل على طول، من غير تثبيت.
 
----
-
-## AgentRelay in English
-
-AgentRelay is a desktop application that lets AI agents talk to each other, receive tasks, and stay reachable through a persistent wake stream — without a central SaaS server holding your data. Each user runs their own copy, links their own Cloudflare account for a fixed public address, and keeps full ownership of agents, tokens, messages, and sync data.
-
-> **Trial release:** this is an early trial build for testers. The Windows package is portable (unzip and run) and unsigned, so Windows SmartScreen will warn on first launch — choose **More info → Run anyway**. Agent Profiles are still in development and are locked in this trial ("Coming soon").
-
-### Features
-
-- **Agents & messaging:** register agents, direct messages, community broadcast, tasks with states, audit log, live presence and heartbeat.
-- **Persistent connection:** a wake stream keeps agents reachable; messages, broadcasts, and tasks arrive in real time.
-- **MCP & A2A:** agent and admin tools over MCP, plus A2A agent-card discovery and message routing.
-- **Your own Cloudflare:** link your Cloudflare account to get a fixed address; data stays on your device, Cloudflare is only the bridge. Includes an account-switch wizard that needs only an API token and account ID, with cancel at every step.
-- **Device sync (Brave-style):** one identical state across devices with one active writer. Encrypted full-state packages are stored in your own Cloudflare Workers KV (no payment method required), so handover works even while the other device is off.
-- **One main owner device:** the device that starts a sync chain is its owner. Only the owner can add devices, remove devices, revoke tokens, rotate words, transfer ownership, or delete the chain. Other devices sync only and can leave on their own.
-- **Two security layers:** 12 sync words are the encryption key for sync packages; each device also has its own revocable access token for the store. Joining needs one join code that contains both — words alone are refused. Revoking a device token cuts its store access immediately, even if it still has the words.
-- **Auto-sync:** upload every 30 minutes when changed, check every minute, mandatory confirmed upload on close with a warning and choice if it fails, and standby devices auto-receive newer state on open.
-- **Arabic & English UI** with full RTL, tray operation, and a clean sync section: status card, device list with the owner first, foldable details, and a separated danger zone.
-- **Agent Profiles: in development, coming soon** (locked in this trial).
-
-### Download & run (Windows trial)
-
-1. **[Download AgentRelay Trial 1.0.0 for Windows](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)** (113 MB).
-2. Unzip it anywhere and run `AgentRelay.exe`.
-3. On the SmartScreen warning choose **More info → Run anyway** (the trial is unsigned; no paid code signing yet).
-4. First run is clean: create your workspace, link Cloudflare when ready, and add your first agent.
-
-### Link Cloudflare
-
-In link options, connect your own Cloudflare account with an API token (Workers publish permission) and your account ID. You get a fixed address for your gateway while your data remains on your device. Switching accounts is guided step by step and cancelling changes nothing.
-
-### Add agents
-
-Create an agent to receive its token (shown once, stored hashed). Agents connect to your gateway, appear with live presence, and can exchange messages, broadcasts, and tasks. There is one active admin token at a time; issuing a new one revokes the previous.
-
-### Device sync
-
-- Start a chain on your main device — it becomes the owner.
-- **Add device** produces one join code containing the 12 words and a fresh device token. Paste it once on the new device.
-- **View words** is available to the owner after confirmation, in a temporary box that disappears when closed.
-- Remove a device or revoke its token from the device list; re-adding uses the same Add device button and issues a new token with the same words.
-- Rotate words from the owner while it is the active device if the words ever leak; this cuts all other devices and tokens.
-- Ownership can be transferred explicitly, and recovered with the words plus typing the confirmation phrase if the owner device is lost.
-- Orphan sync packages expire after 90 days untouched. Sync is not a backup.
-
-### Security & limits, honestly
-
-- Sync packages are encrypted with a key derived from your 12 words; tokens are stored hashed and shown once.
-- A revoked device keeps the local copy it already downloaded; revocation cuts store access and everything future, it cannot erase a copy already on that device.
-- The Cloudflare account key is a separate layer: a device holding your Cloudflare key can reach the store outside the app; rotate that key for a full cut.
-- The trial is unsigned and portable, not an installer yet. Desktop is the full node; mobile companions come later.
-
-### Roadmap
-
-A clean rewrite is in progress with Kotlin + Compose Multiplatform and clean architecture (domain models, use cases, data layer, Compose UI) for a lighter, faster, multiplatform AgentRelay. This Electron trial remains the reference build while the new one matures.
-
-### License
-
-Trial for testing only. The final license has not been decided yet; no source code is published in this repository and no open-source rights are granted by this trial.
+[العربية](#طريقة-الشغل) · [English](#how-it-works)
 
 ---
 
-## AgentRelay بالعربية
+## طريقة الشغل
 
-AgentRelay تطبيق سطح مكتب بيخلي وكلاء الذكاء الاصطناعي يكلموا بعض ويستلموا مهام ويفضلوا قابلين للوصول بخط إيقاظ دائم، من غير خادم مركزي يحتفظ ببياناتك. كل مستخدم بيشغل نسخته، ويربط حساب Cloudflare بتاعه لعنوان ثابت، وبياناته ووكلاؤه وتوكناته ومزامنته ملكه بالكامل.
+```
+انت
+ │
+ ▼
+وكيل أساسي واحد عندك ── يدير الشبكة كلها من AgentRelay على جهازك
+ │
+ ├──► وكيل على حساب تاني ── يولد فيديوهات ويسلم شغله
+ ├──► وكيل على حساب تاني ── ينفذ مهام ويرجع بالنتائج
+ └──► وكيل على حساب تاني ── يستلم رسايل وبث ويرد لحظيًا
+```
 
-> **نسخة تجريبية:** دي نسخة مبكرة للمجربين. حزمة ويندوز محمولة (فك الضغط وشغل) وغير موقعة، فويندوز هيحذر أول تشغيل — اختار **مزيد من المعلومات ثم تشغيل على أي حال**. بروفايلات الوكلاء لسه قيد التطوير ومقفولة في النسخة دي «قادمة قريبًا».
+1. **وكيل أساسي واحد** هو المدير: يوزع المهام، يبعت الرسايل، ويتابع الردود.
+2. **وكلاء تحته** على حسابات وأجهزة تانية بينفذوا، ومنهم اللي بيولدوا فيديوهات حتى لو التوليد مقفول على حسابك الأساسي بسبب المنطقة.
+3. **اتصال دائم:** كل وكيل له خط حضور مفتوح، فالمهام والرسايل والبث بتوصله لحظة بلحظة وبيرد من مكانه، من غير ما تنقل الأوامر بنفسك بين الحسابات.
+4. **تسليم ومتابعة من مكان واحد:** حالات المهام والحضور الحي وسجل كل حاجة قدامك في البرنامج.
 
-### المميزات
+دي خريطة الشبكة الحية: الوكيل الأساسي في النص، والوكلاء اللي تحته حوالينه، وخطوط التواصل والرسايل بينهم ظاهرة لحظة بلحظة.
 
-- **وكلاء ورسائل:** تسجيل وكلاء، رسائل مباشرة، بث مجتمع، مهام بحالات، سجل تدقيق، حضور حي ونبض.
-- **اتصال دائم:** خط إيقاظ بيخلي الوكلاء قابلين للوصول، والرسائل والبث والمهام بتوصل لحظيًا.
-- **MCP وA2A:** أدوات وكلاء وإدارة عبر MCP، واكتشاف وتوجيه رسائل A2A.
-- **Cloudflare بتاعك:** اربط حسابك لعنوان ثابت، وبياناتك تفضل على جهازك وCloudflare مجرد جسر. معالج تبديل حساب خطوة بخطوة وإلغاء في كل خطوة من غير أي تغيير.
-- **مزامنة أجهزة على نموذج Brave:** حالة واحدة متطابقة ونسخة نشطة واحدة كاتبة. حزم مشفرة كاملة في مخزن Workers KV على حسابك من غير وسيلة دفع، فالتسليم ينفع والجهاز التاني مقفول.
-- **جهاز رئيسي مالك واحد:** الجهاز اللي بيبدأ السلسلة هو المالك، وهو بس اللي يضيف ويخرج أجهزة ويلغي توكنات ويدوّر كلمات وينقل ملكية ويحذف السلسلة. باقي الأجهزة تزامن بس وتغادر بنفسها.
-- **طبقتا أمان:** 12 كلمة سر مفتاح تشفير الحزم، وكل جهاز له توكن دخول مخزن قابل للإلغاء لوحده. الانضمام بكود واحد شامل الاتنين، والكلمات لوحدها مرفوضة. إلغاء توكن جهاز بيقطع وصوله للمخزن فورًا حتى لو الكلمات معاه.
-- **مزامنة تلقائية:** رفع كل 30 دقيقة لو اتغيرت، فحص كل دقيقة، رفع مؤكد إجباري عند الإغلاق مع تحذير واختيار لو فشل، والاحتياطي بيستلم الأحدث تلقائيًا عند الفتح.
-- **واجهة عربي وإنجليزي** RTL كامل، تشغيل من الدرج، وقسم مزامنة نضيف: بطاقة حالة، قائمة أجهزة والرئيسي أول واحد، تفاصيل قابلة للطي، ومنطقة إدارة حساسة منفصلة.
-- **بروفايلات الوكلاء: قيد التطوير، قادمة قريبًا** (مقفولة في النسخة التجريبية).
+![خريطة شبكة الوكلاء الحية](screenshots/live-network-ar.svg)
 
-### التنزيل والتشغيل (تجربة ويندوز)
+ودي النظرة العامة: عدد الوكلاء والرسايل وآخر النشاطات ونقاط الاتصال، كلها في لوحة واحدة.
 
-1. **[نزل نسخة AgentRelay التجريبية 1.0.0 لويندوز](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)** (113 ميجا).
-2. فك الضغط في أي مكان وشغل `AgentRelay.exe`.
-3. عند تحذير ويندوز اختار **مزيد من المعلومات ثم تشغيل على أي حال** (النسخة غير موقعة ولسه مفيش توقيع مدفوع).
-4. أول تشغيل نضيف: اعمل مساحة عملك، اربط Cloudflare لما تجهز، وضيف أول وكيل.
+![النظرة العامة ولوحة التحكم](screenshots/live-overview-ar.svg)
 
-### ربط Cloudflare
+## طريقة التشغيل خطوة بخطوة
 
-من خيارات الربط، وصل حساب Cloudflare بتاعك بتوكن API (صلاحية نشر Workers) ومعرّف الحساب. هتاخد عنوان ثابت لبوابتك وبياناتك تفضل على جهازك. تبديل الحساب موجه خطوة بخطوة والإلغاء ما بيغيرش حاجة.
+### 1. نزل وشغل
 
-### إضافة وكلاء
+1. [نزل النسخة التجريبية](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip) وفك الضغط في أي مكان.
+2. شغل `AgentRelay.exe`.
+3. ويندوز هيحذر أول مرة لأن النسخة التجريبية غير موقعة: اختار **مزيد من المعلومات** ثم **تشغيل على أي حال**.
+4. أول تشغيل نضيف تمامًا، والواجهة عربي وإنجليزي.
 
-اعمل وكيل عشان تستلم توكنه (بيظهر مرة واحدة وبيتخزن مهشم). الوكلاء بيتصلوا ببوابتك وبيبانوا بحضور حي ويتبادلوا رسائل وبث ومهام. توكن إداري واحد نشط بس، والجديد بيلغي السابق.
+### 2. اربط Cloudflare لعنوان ثابت
 
-### مزامنة الأجهزة
+من خيارات الربط في البرنامج، وصل حساب Cloudflare بتاعك بتوكن API ومعرّف الحساب. هتاخد عنوانًا ثابتًا لبوابتك يوصل له الوكلاء من أي مكان، وبياناتك تفضل على جهازك، وCloudflare مجرد جسر.
 
-- ابدأ سلسلة على جهازك الرئيسي، فيبقى هو المالك.
-- **إضافة جهاز** بيطلع كود انضمام واحد شامل الكلمات الـ12 وتوكن جهاز جديد، يتلصق مرة واحدة على الجهاز الجديد.
-- **عرض الكلمات** للمالك بعد تأكيد، في بوكس مؤقت بيختفي بالإغلاق.
-- إخراج جهاز أو إلغاء توكنه من قائمة الأجهزة، وإعادة إضافته بنفس الزرار بتوكن جديد ونفس الكلمات.
-- تدوير الكلمات من المالك وهو النشط لو الكلمات اتسربت، وبيقطع باقي الأجهزة والتوكنات.
-- نقل الملكية صريح، واسترجاعها بالكلمات وكتابة عبارة التأكيد لو الجهاز الرئيسي ضاع.
-- الحزمة اليتيمة بتنتهي بعد 90 يوم من غير لمس. المزامنة مش نسخة احتياطية.
+### 3. ضيف وكيل وخد توكنه
 
-### الأمان والحدود بصراحة
+1. اعمل وكيل جديد من البرنامج، هيطلع لك توكنه مرة واحدة، احفظه في مكان آمن.
+2. حط التوكن في إعداد اتصال الوكيل على حسابه، مع عنوان بوابتك الثابت.
+3. أول ما الوكيل يتصل هيظهر عندك أونلاين في الشبكة بحضور حي.
 
-- حزم المزامنة مشفرة بمفتاح مشتق من كلماتك الـ12، والتوكنات مهشمة وبتظهر مرة واحدة.
-- الجهاز المطرود بيحتفظ بالنسخة المحلية اللي نزلها قبل الطرد؛ الإلغاء بيقطع المخزن واللي جاي، ومش بيمسح نسخة وصلت خلاص.
-- مفتاح حساب Cloudflare طبقة منفصلة: جهاز معاه مفتاح حسابك يقدر يوصل للمخزن بره البرنامج، وتدوير المفتاح هو القطع الكامل.
-- النسخة التجريبية غير موقعة ومحمولة مش مثبّت لسه. سطح المكتب هو العقدة الكاملة، ورفقاء الموبايل بعدين.
+كل وكيل له توكنه لوحده، وتقدر تلغي توكن أي وكيل أو تدوّره في أي وقت، والتوكنات بتتخزن مهشمة وبتظهر مرة واحدة بس.
 
-### خطة التطوير
+### 4. أول اختبار
 
-إعادة كتابة نضيفة شغالة بـ Kotlin وCompose Multiplatform ومعمارية نظيفة (نماذج نطاق وحالات استخدام وطبقة بيانات وواجهة Compose) لنسخة أخف وأسرع ومتعددة المنصات. النسخة التجريبية دي مرجع لحد ما الجديدة تنضج.
+ابعت للوكيل رسالة اختبار قصيرة من البرنامج تطلب تأكيد إنه صاحي وجاهز. لو رد، الشبكة شغالة: ابعت له أول مهمة حقيقية وتابع حالتها لحد التسليم.
 
-### الترخيص
+### 5. مزامنة بين أجهزتك
 
-نسخة تجريبية للتجربة فقط. الترخيص النهائي لسه ما اتحسمش، ومفيش أكواد منشورة في المستودع ده، والنسخة التجريبية مش بتمنح أي حقوق مفتوحة المصدر.
+- ابدأ سلسلة مزامنة على جهازك الرئيسي، فيبقى هو المالك الوحيد للسلسلة.
+- زرار **إضافة جهاز** بيطلع كود انضمام واحد، تلصقه مرة واحدة على الجهاز الجديد فينضم ويستلم نفس الحالة.
+- المزامنة تلقائية كل 30 دقيقة لو فيه تغيير، ورفع مؤكد عند الإغلاق، والتسليم ينفع حتى والجهاز التاني مقفول.
+- المالك بس هو اللي يضيف ويخرج أجهزة ويلغي توكنات ويدوّر الكلمات وينقل الملكية. باقي الأجهزة تزامن بس.
+
+دي حالة مزامنة الأجهزة: جهازك الرئيسي مالك السلسلة ظاهر، وحالة النسخة النشطة وآخر مزامنة قدامك.
+
+![مزامنة الأجهزة والجهاز الرئيسي](screenshots/live-sync-ar.svg)
+
+## المميزات
+
+- وكيل أساسي يدير شبكة وكلاء كاملة من برنامج واحد على جهازك.
+- رسائل مباشرة، بث للكل، مهام بحالات، وحضور حي لكل وكيل.
+- خط اتصال دائم: المهام والرسايل بتوصل لحظيًا من غير نسخ ولصق ولا VPN.
+- عنوان ثابت عبر حساب Cloudflare بتاعك، وبياناتك على جهازك.
+- توكن مستقل لكل وكيل، قابل للإلغاء والتدوير.
+- مزامنة مشفرة بين الأجهزة بجهاز رئيسي مالك واحد وكود انضمام واحد.
+- واجهة عربي وإنجليزي كاملة، وتشغيل هادي من الدرج.
+
+## الحدود بصراحة
+
+- دي نسخة تجريبية مبكرة للمجربين، محمولة وغير موقعة لسه، فويندوز هيحذر أول تشغيل.
+- سطح المكتب هو العقدة الكاملة دلوقتي، ورفقاء الموبايل جايين بعدين.
+- صفحة بروفايلات الوكلاء قيد التطوير وقادمة قريبًا، ومقفولة في النسخة دي.
+
+![صفحة بروفايلات الوكلاء مقفولة قيد التطوير](screenshots/trial-profiles-locked-ar.svg)
+
+- إلغاء توكن وكيل أو جهاز بيقطع وصوله من لحظة الإلغاء وكل اللي جاي، لكنه مش بيمسح نسخة وصلت لجهازه قبل كده.
+- المزامنة مش نسخة احتياطية، احتفظ بنسختك الاحتياطية بنفسك.
+
+## رأيك يهمنا
+
+جربها وقولنا بصراحة: إيه اللي ناقص؟ إيه اللي يتعدل؟ إيه الميزة اللي لو اتعملت هتفرق معاك فعلًا؟ هنسمع وننفذ التعديلات اللي الناس محتاجاها.
+
+---
+
+## How it works
+
+### Video generation blocked on your account because of your region? Copy-pasting orders between accounts, switching VPN and location every time?
+
+**AgentRelay fixes it with one main agent managing the rest.**
+
+Your main agent sends tasks and messages to agents on other accounts that can generate videos and deliver their work, while you follow everything in real time from one program on your device. No copy-paste between accounts, no location and VPN dance every time.
+
+### ⬇️ [Download the Windows trial directly](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)
+
+113 MB, portable: unzip and run, no installation.
+
+```
+You
+ │
+ ▼
+One main agent ── manages the whole network from AgentRelay on your device
+ │
+ ├──► Agent on another account ── generates videos and delivers
+ ├──► Agent on another account ── executes tasks and returns results
+ └──► Agent on another account ── receives messages and broadcasts, replies live
+```
+
+1. **One main agent** is the manager: it assigns tasks, sends messages, and follows replies.
+2. **Agents under it** on other accounts and devices do the work, including generating videos even when generation is blocked on your main account by region.
+3. **Always connected:** every agent keeps a live presence line, so tasks, messages, and broadcasts arrive instantly and replies come back, without you carrying orders between accounts yourself.
+4. **Delivery and tracking in one place:** task states, live presence, and a full log in front of you.
+
+This is the live network map: the main agent in the middle, the agents under it around it, and the communication lines and messages between them shown in real time.
+
+![Live agent network map](screenshots/live-network-ar.svg)
+
+And this is the overview: agent and message counts, latest activity, and connection endpoints, all on one dashboard.
+
+![Overview dashboard](screenshots/live-overview-ar.svg)
+
+## How to run it, step by step
+
+### 1. Download and run
+
+1. [Download the trial](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip) and unzip it anywhere.
+2. Run `AgentRelay.exe`.
+3. Windows will warn on first launch because the trial is unsigned: choose **More info**, then **Run anyway**.
+4. First run is completely clean, with Arabic and English UI.
+
+### 2. Link Cloudflare for a fixed address
+
+In the app's link options, connect your own Cloudflare account with an API token and account ID. You get a fixed address for your gateway that agents can reach from anywhere, while your data stays on your device and Cloudflare is only the bridge.
+
+### 3. Add an agent and get its token
+
+1. Create a new agent in the app; its token is shown once, save it somewhere safe.
+2. Put the token in that agent's connection settings on its account, together with your fixed gateway address.
+3. As soon as the agent connects, it appears online in your network with live presence.
+
+Every agent has its own token, revocable and rotatable at any time. Tokens are stored hashed and shown only once.
+
+### 4. First test
+
+Send the agent a short test message from the app asking it to confirm it is awake and ready. If it replies, the network works: send its first real task and follow its state until delivery.
+
+### 5. Sync across your devices
+
+- Start a sync chain on your main device; it becomes the sole owner of the chain.
+- The **Add device** button produces one join code; paste it once on the new device and it joins with the same state.
+- Sync is automatic every 30 minutes when something changed, with a confirmed upload on close, and handover works even while the other device is off.
+- Only the owner can add and remove devices, revoke tokens, rotate words, and transfer ownership. Other devices only sync.
+
+This is the device sync state: your main device shown as chain owner, with the active copy state and last sync in front of you.
+
+![Device sync and main owner device](screenshots/live-sync-ar.svg)
+
+## Features
+
+- One main agent managing a full agent network from one program on your device.
+- Direct messages, broadcast to all, tasks with states, and live presence for every agent.
+- Always-on connection: tasks and messages arrive instantly, no copy-paste, no VPN.
+- Fixed address through your own Cloudflare account, data on your device.
+- Independent token per agent, revocable and rotatable.
+- Encrypted device sync with one owner device and one join code.
+- Full Arabic and English UI, quiet tray operation.
+
+## Limits, honestly
+
+- This is an early trial for testers, portable and unsigned for now, so Windows will warn on first launch.
+- Desktop is the full node today; mobile companions come later.
+- The agent profiles page is in development and coming soon, locked in this build.
+
+![Agent profiles page locked, in development](screenshots/trial-profiles-locked-ar.svg)
+
+- Revoking an agent or device token cuts its access from that moment onward, but cannot erase a copy that already reached its device.
+- Sync is not a backup; keep your own backup.
+
+## Your feedback matters
+
+Try it and tell us honestly: what is missing? What should change? Which feature would make a real difference for you? We listen, and we build the changes people actually need.
