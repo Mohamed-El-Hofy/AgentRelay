@@ -6,6 +6,10 @@
 >
 > **تجربة فقط:** المستودع ده بينشر حزمة ويندوز تجريبية للتجربة فقط. مفيش أكواد منشورة هنا، والترخيص النهائي لسه ما اتحسمش. تنزيل النسخة التجريبية مش بيدي أي ترخيص مفتوح المصدر.
 
+**[⬇ Download AgentRelay Trial 1.0.0 for Windows (113 MB)](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)**
+
+**[⬇ تنزيل نسخة AgentRelay التجريبية 1.0.0 لويندوز (113 ميجا)](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)**
+
 [العربية](#agentrelay-بالعربية) · [English](#agentrelay-in-english)
 
 ---
@@ -31,7 +35,7 @@ AgentRelay is a desktop application that lets AI agents talk to each other, rece
 
 ### Download & run (Windows trial)
 
-1. Download `AgentRelay-Trial-1.0.0-win.zip` from the Releases page.
+1. **[Download AgentRelay Trial 1.0.0 for Windows](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)** (113 MB).
 2. Unzip it anywhere and run `AgentRelay.exe`.
 3. On the SmartScreen warning choose **More info → Run anyway** (the trial is unsigned; no paid code signing yet).
 4. First run is clean: create your workspace, link Cloudflare when ready, and add your first agent.
@@ -92,7 +96,7 @@ AgentRelay تطبيق سطح مكتب بيخلي وكلاء الذكاء الا�
 
 ### التنزيل والتشغيل (تجربة ويندوز)
 
-1. نزل `AgentRelay-Trial-1.0.0-win.zip` من صفحة الإصدارات.
+1. **[نزل نسخة AgentRelay التجريبية 1.0.0 لويندوز](https://github.com/Mohamed-El-Hofy/AgentRelay/releases/download/v1.0.0-trial/AgentRelay-Trial-1.0.0-win.zip)** (113 ميجا).
 2. فك الضغط في أي مكان وشغل `AgentRelay.exe`.
 3. عند تحذير ويندوز اختار **مزيد من المعلومات ثم تشغيل على أي حال** (النسخة غير موقعة ولسه مفيش توقيع مدفوع).
 4. أول تشغيل نضيف: اعمل مساحة عملك، اربط Cloudflare لما تجهز، وضيف أول وكيل.
